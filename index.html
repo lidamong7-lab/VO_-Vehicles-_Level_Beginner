@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modes of Transportation - OtterLEE</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --primary-dark: #357abd;
+            --secondary: #ff9f43;
+            --success: #2ed573;
+            --danger: #ff4757;
+            --neutral-light: #f8f9fa;
+            --neutral-dark: #2f3542;
+            --text-main: #4f5d75;
+            --card-shadow: 0 8px 24px rgba(149, 157, 165, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: var(--neutral-dark);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* Header / Logo Style */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        .home-btn {
+            background: var(--neutral-light);
+            border: 2px solid #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .home-btn:hover {
+            background: #e2e8f0;
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Welcome Dashboard */
+        .welcome-panel {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-panel h1 {
+            color: var(--neutral-dark);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .welcome-panel p {
+            color: var(--text-main);
+            margin-bottom: 30px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-card {
+            background: white;
+            border: 3px solid #f1f2f6;
+            border-radius: 16px;
+            padding: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            text-align: center;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .menu-card.practice:hover {
+            border-color: var(--secondary);
+        }
+
+        .menu-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Slide Deck Styling */
+        .slide-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+
+        .slide-progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .slide-content h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .slide-content h3 {
+            margin-top: 20px;
+            color: var(--neutral-dark);
+        }
+
+        .rule-box {
+            background: #f0f7ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .vehicle-list {
+            margin-top: 15px;
+        }
+
+        .vehicle-item {
+            background: var(--neutral-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ced6e0;
+        }
+
+        .vehicle-item.land { border-left-color: #ff6b81; }
+        .vehicle-item.air { border-left-color: #70a1ff; }
+        .vehicle-item.water { border-left-color: #2ed573; }
+
+        .example-text {
+            font-style: italic;
+            color: var(--text-main);
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Quiz Layout Workspace */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f1f2f6;
+            padding-bottom: 10px;
+        }
+
+        .question-map {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 25px;
+            background: var(--neutral-light);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .map-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background: white;
+            border: 2px solid #ced6e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .map-dot.active { border-color: var(--primary); background: #e0f0ff; }
+        .map-dot.answered { background: #ced6e0; color: white; border-color: #ced6e0; }
+        .map-dot.correct { background: var(--success); color: white; border-color: var(--success); }
+        .map-dot.wrong { background: var(--danger); color: white; border-color: var(--danger); }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background: var(--neutral-light);
+            border-color: #cbd5e1;
+        }
+
+        .option-btn.selected-correct {
+            background: #d4edda;
+            border-color: var(--success);
+            color: #155724;
+            font-weight: 600;
+        }
+
+        .option-btn.selected-wrong {
+            background: #f8d7da;
+            border-color: var(--danger);
+            color: #721c24;
+            font-weight: 600;
+        }
+
+        .feedback-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            animation: fadeIn 0.3s ease;
+        }
+        .feedback-box.correct { background: #e8f5e9; color: #2e7d32; border-left: 4px solid var(--success); }
+        .feedback-box.wrong { background: #ffebee; color: #c62828; border-left: 4px solid var(--danger); }
+
+        /* Action Nav Buttons */
+        .nav-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover:not([disabled]) { background: var(--primary-dark); }
+        .btn-secondary { background: #e2e8f0; color: var(--neutral-dark); }
+        .btn-secondary:hover:not([disabled]) { background: #cbd5e1; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Results Screen */
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--neutral-light);
+            border: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .score-num { font-size: 42px; font-weight: 800; color: var(--neutral-dark); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container" onclick="showScreen('welcome-screen')">
+            <!-- Custom Otter SVG with Glasses and Book -->
+            <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="#f4f1ea" stroke="#4a90e2" stroke-width="3"/>
+                <!-- Otter Head -->
+                <ellipse cx="50" cy="45" rx="28" ry="24" fill="#a0522d"/>
+                <ellipse cx="50" cy="46" rx="24" ry="20" fill="#cd853f"/>
+                <!-- Snout/Muzzle -->
+                <ellipse cx="50" cy="52" rx="10" ry="8" fill="#f5deb3"/>
+                <polygon points="47,49 53,49 50,53" fill="#000"/>
+                <!-- Eyes -->
+                <circle cx="40" cy="42" r="4" fill="#000"/>
+                <circle cx="60" cy="42" r="4" fill="#000"/>
+                <!-- Glasses -->
+                <circle cx="40" cy="42" r="8" fill="none" stroke="#2f3542" stroke-width="2.5"/>
+                <circle cx="60" cy="42" r="8" fill="none" stroke="#2f3542" stroke-width="2.5"/>
+                <line x1="48" y1="42" x2="52" y2="42" stroke="#2f3542" stroke-width="2.5"/>
+                <!-- Ears -->
+                <circle cx="24" cy="30" r="7" fill="#a0522d"/>
+                <circle cx="76" cy="30" r="7" fill="#a0522d"/>
+                <!-- Book held up -->
+                <path d="M 25,75 Q 50,68 75,75 L 70,92 Q 50,85 30,92 Z" fill="#4a90e2"/>
+                <path d="M 28,76 Q 50,70 72,76 L 68,90 Q 50,84 32,90 Z" fill="#fff"/>
+                <line x1="50" y1="72" x2="50" y2="86" stroke="#4a90e2" stroke-width="2"/>
+            </svg>
+            <span class="brand-name">OtterLEE</span>
+        </div>
+        <button class="home-btn hidden" id="global-home-btn" onclick="showScreen('welcome-screen')">Home</button>
+    </header>
+
+    <div class="container">
+        
+        <!-- WELCOME SCREEN -->
+        <div id="welcome-screen" class="card welcome-panel">
+            <h1>Welcome to Learning Space!</h1>
+            <p>Master the <strong>Modes of Transportation</strong> with clear rules and fun workspace modules.</p>
+            <div class="menu-grid">
+                <div class="menu-card lesson" onclick="startLessons()">
+                    <div class="menu-icon">📚</div>
+                    <h3>Study Lessons</h3>
+                    <p>Read explanations, usage rules, and learn about the 15 distinct vehicles.</p>
+                </div>
+                <div class="menu-card practice" onclick="startQuiz()">
+                    <div class="menu-icon">✏️</div>
+                    <h3>Do Practice</h3>
+                    <p>Test your knowledge with MCQs, True/False, and sentence completion with instant feedback.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LESSON MODULE SCREEN -->
+        <div id="lesson-screen" class="card hidden">
+            <div class="slide-progress-bar"><div id="slide-progress" class="slide-progress-fill"></div></div>
+            <div id="slide-container" class="slide-content">
+                <!-- Slides inserted dynamically by JS -->
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-secondary" id="prev-slide-btn" onclick="changeSlide(-1)">Back</button>
+                <button class="btn btn-primary" id="next-slide-btn" onclick="changeSlide(1)">Next</button>
+            </div>
+        </div>
+
+        <!-- QUIZ WORKSPACE SCREEN -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="quiz-header">
+                <span id="quiz-progress-text" style="font-weight: bold; color: var(--primary);">Question 1 of 40</span>
+                <span id="quiz-timer" style="font-weight: 500; color: var(--text-main);">Practice Engine</span>
+            </div>
+
+            <!-- Question Jump Map -->
+            <div class="question-map" id="question-map-container"></div>
+
+            <!-- Quiz Display Sandbox Area -->
+            <div id="quiz-workspace">
+                <h3 id="question-text" style="margin-bottom: 20px;"></h3>
+                <div id="options-container"></div>
+                <div id="immediate-feedback" class="feedback-box hidden"></div>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-secondary" id="prev-quest-btn" onclick="changeQuestion(-1)">Back</button>
+                <button class="btn btn-primary" id="next-quest-btn" onclick="changeQuestion(1)">Next</button>
+            </div>
+        </div>
+
+        <!-- SCORE PROFILE PANEL -->
+        <div id="score-screen" class="card hidden" style="text-align: center;">
+            <h2>Practice Complete! 🥳</h2>
+            <p style="color: var(--text-main); margin-top: 10px;">Here is how you performed today:</p>
+            <div class="score-circle">
+                <span class="score-num" id="final-score-val">0</span>
+                <span style="font-size: 14px; color: var(--text-main);" id="final-total-val">/ 40</span>
+            </div>
+            <p id="score-summary-text" style="font-weight: 500; margin-bottom: 25px;"></p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button class="btn btn-secondary" onclick="showScreen('welcome-screen')">Back to Home</button>
+                <button class="btn btn-primary" onclick="startQuiz()">Retry Quiz</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- LESSON SLIDES DATA STORE ---
+        const slides = [
+            {
+                title: "1. Introduction to Transportation",
+                content: `<p>Transportation is the system and movement of people, animals, and goods from one physical location to another.</p>
+                <p>To help organize our knowledge, we divide transportation items into three basic structural modes based on where they operate: <strong>Land</strong>, <strong>Air</strong>, and <strong>Water</strong>.</p>`
+            },
+            {
+                title: "2. Grammar Rules: The 'By' Rule",
+                content: `<div class="rule-box">
+                    <strong>The General Travel Method:</strong> Use <code>by + [vehicle]</code> when describing a method of transport conceptually. 
+                    <br>⚠️ <em>Crucial Note:</em> Do not put articles like <strong>a</strong>, <strong>an</strong>, or <strong>the</strong> directly after "by".
+                </div>
+                <p>👉 <strong>Correct Example:</strong> I go to school <b>by bus</b>. / She travels overseas <b>by airplane</b>.</p>
+                <p>❌ <strong>Incorrect Example:</strong> I go by a bus.</p>`
+            },
+            {
+                title: "3. Grammar Rules: The Specific 'In / On' Rule",
+                content: `<p>If a modifier or article appears before the vehicle asset name (like <em>my, the, a, this</em>), you must parse to <strong>in</strong> or <strong>on</strong>:</p>
+                <div class="rule-box" style="background:#fff9f0; border-left-color: var(--secondary);">
+                    <strong>Use "ON":</strong> For public transport, large vessels you can stand up and walk around in, or assets you straddle.<br>
+                    🧩 <em>Examples:</em> <u>on</u> the train, <u>on</u> a ship, <u>on</u> a motorcycle, <u>on</u> a bicycle.
+                </div>
+                <div class="rule-box" style="background:#f0fff4; border-left-color: var(--success);">
+                    <strong>Use "IN":</strong> For small, enclosed, private vehicles where you sit down immediately.<br>
+                    🧩 <em>Examples:</em> <u>in</u> my car, <u>in</u> a taxi, <u>in</u> a helicopter.
+                </div>
+                <p>🏃 <strong>The Absolute Exception:</strong> For walking on your feet, always utilize the static phrase <strong>"on foot"</strong>.</p>`
+            },
+            {
+                title: "4. Land Vehicles Portfolio (1 - 4)",
+                content: `<div class="vehicle-list">
+                    <div class="vehicle-item land"><strong>1. Car:</strong> A private 4-wheeled motor asset.<br><span class="example-text">Example: My dad drives his <u>car</u> to work every morning.</span></div>
+                    <div class="vehicle-item land"><strong>2. Bus:</strong> A massive transit motor vehicle mapped to fixed grid routes.<br><span class="example-text">Example: Students catch the school <u>bus</u> at 7:00 AM.</span></div>
+                    <div class="vehicle-item land"><strong>3. Train:</strong> A connected series of structural railcars pulled on a metal track trackway.<br><span class="example-text">Example: The cargo <u>train</u> transported tons of coal.</span></div>
+                    <div class="vehicle-item land"><strong>4. Bicycle (Bike):</strong> A light 2-wheeled asset driven by pedals.<br><span class="example-text">Example: Rithy rides his <u>bicycle</u> to the local market.</span></div>
+                </div>`
+            },
+            {
+                title: "5. Land Vehicles Portfolio (5 - 7)",
+                content: `<div class="vehicle-list">
+                    <div class="vehicle-item land"><strong>5. Motorcycle:</strong> Heavy 2-wheeled motor asset.<br><span class="example-text">Example: You must wear a helmet when riding a <u>motorcycle</u>.</span></div>
+                    <div class="vehicle-item land"><strong>6. Truck:</strong> A heavy utility vehicle designed to transport raw freight.<br><span class="example-text">Example: The delivery <u>truck</u> brought new furniture.</span></div>
+                    <div class="vehicle-item land"><strong>7. Ambulance:</strong> Emergency medical transit car.<br><span class="example-text">Example: The <u>ambulance</u> flashed its red emergency hazard lights.</span></div>
+                </div>`
+            },
+            {
+                title: "6. Air Vehicles Portfolio (8 - 11)",
+                content: `<div class="vehicle-list">
+                    <div class="vehicle-item air"><strong>8. Airplane (Plane):</strong> Fixed-wing sky passenger airliner.<br><span class="example-text">Example: We flew from Phnom Penh to Bangkok by <u>airplane</u>.</span></div>
+                    <div class="vehicle-item air"><strong>9. Helicopter:</strong> Rotor-wing aircraft running off top overhead spinning blades.<br><span class="example-text">Example: The rescue <u>helicopter</u> landed on top of the steep mountain peak.</span></div>
+                    <div class="vehicle-item air"><strong>10. Hot Air Balloon:</strong> Thermal bag passenger flight craft.<br><span class="example-text">Example: The colorful <u>hot air balloon</u> drifted over the historic temples.</span></div>
+                    <div class="vehicle-item air"><strong>11. Spaceship:</strong> Vacuum rocket engineered to cross beyond the atmosphere.<br><span class="example-text">Example: Astronauts traveled to orbit inside a high-tech <u>spaceship</u>.</span></div>
+                </div>`
+            },
+            {
+                title: "7. Water Vehicles Portfolio (12 - 15)",
+                content: `<div class="vehicle-list">
+                    <div class="vehicle-item water"><strong>12. Ship:</strong> Massive ocean-going transport framework.<br><span class="example-text">Example: The container <u>ship</u> spent weeks traversing the wide Pacific Ocean.</span></div>
+                    <div class="vehicle-item water"><strong>13. Boat:</strong> Small open watercraft optimized for localized rivers/lakes.<br><span class="example-text">Example: Fishermen launched their structural wooden <u>boat</u> at dawn.</span></div>
+                    <div class="vehicle-item water"><strong>14. Submarine:</strong> Deep underwater diving naval hull system.<br><span class="example-text">Example: The military <u>submarine</u> dove below the surface arrays.</span></div>
+                    <div class="vehicle-item water"><strong>15. Ferry:</strong> Scheduled water transit route craft transferring commuters and vehicles.<br><span class="example-text">Example: We drove our primary car right onto the <u>ferry</u> to cross the river.</span></div>
+                </div>`
+            }
+        ];
+
+        // --- INTERACTIVE QUIZ QUESTIONS SCHEMAS ---
+        const quizQuestions = [
+            // 20 MCQs
+            { q: "Which vehicle runs exclusively on metal tracks?", type: "mcq", options: ["Bus", "Train", "Truck", "Car"], answer: 1, explanation: "Trains require structural iron tracks or railway lines to guide their heavy steel wheels." },
+            { q: "We traveled to the island _______ ship.", type: "mcq", options: ["on", "by", "in", "at"], answer: 1, explanation: "When stating a generalized system of transit without modifiers or determiners, use 'by'." },
+            { q: "What mode of transportation does a helicopter belong to?", type: "mcq", options: ["Land", "Water", "Air", "Rail"], answer: 2, explanation: "Helicopters fly through the sky workspace, placing them in the Air category." },
+            { q: "Which vehicle is used specifically to take injured people to the hospital?", type: "mcq", options: ["Ambulance", "Fire engine", "Bus", "Submarine"], answer: 0, explanation: "An ambulance is customized inside with life-support tools to transport emergency patients safely." },
+            { q: "Dara got _______ his friend's car to go to the mall.", type: "mcq", options: ["on", "into", "by", "onto"], answer: 1, explanation: "For private, enclosed small vehicles where you sit down immediately, use 'in' or 'into'." },
+            { q: "Which vehicle uses rotating blades on top instead of fixed wings to fly?", type: "mcq", options: ["Airplane", "Spaceship", "Hot air balloon", "Helicopter"], answer: 3, explanation: "Helicopters generate dynamic lift using motorized rotating blades." },
+            { q: "A vehicle designed to travel completely underwater is called a:", type: "mcq", options: ["Ferry", "Ship", "Submarine", "Boat"], answer: 2, explanation: "Submarines have sealed ballast tanks built to submerge under deep ocean layers." },
+            { q: "Because the school is nearby, I go there _______ foot.", type: "mcq", options: ["by", "on", "with", "in"], answer: 1, explanation: "The idiomatic form for human walking is always 'on foot'." },
+            { q: "What is the main difference between a bicycle and a motorcycle?", type: "mcq", options: ["A bicycle has more wheels.", "A motorcycle uses an engine; a bicycle uses pedals.", "A bicycle travels in the air.", "A motorcycle only travels on water."], answer: 1, explanation: "Motorcycles are powered by internal combustion or electric motors; bicycles require physical muscle torque." },
+            { q: "Which vehicle is best suited to carry heavy cargo across the ocean between continents?", type: "mcq", options: ["Ferry", "Boat", "Ship", "Truck"], answer: 2, explanation: "Large transoceanic ships carry tons of freight across deep blue global waters." },
+            { q: "The pilot sat inside the cockpit of the _______.", type: "mcq", options: ["Submarine", "Airplane", "Train", "Bus"], answer: 1, explanation: "Airplanes feature high-tech forward compartments known as cockpits for pilots." },
+            { q: "Which of the following is NOT a land vehicle?", type: "mcq", options: ["Truck", "Bicycle", "Ferry", "Motorcycle"], answer: 2, explanation: "A ferry is an operational water boat used to traverse rivers and lakes." },
+            { q: "Please stand behind the yellow line before getting _______ the train.", type: "mcq", options: ["in", "into", "on", "by"], answer: 2, explanation: "Trains are large, walk-in public systems, requiring the preposition 'on'." },
+            { q: "Which vehicle relies on heated air inside a large bag to float?", type: "mcq", options: ["Airplane", "Hot air balloon", "Helicopter", "Spaceship"], answer: 1, explanation: "Hot air balloons work on basic buoyancy: heated inside air is lighter than cool outside ambient air." },
+            { q: "What vehicle would astronauts use to reach the International Space Station?", type: "mcq", options: ["Helicopter", "Airplane", "Spaceship", "Submarine"], answer: 2, explanation: "A spaceship/spacecraft uses rocket boosters to achieve orbital velocity outside the earth's atmosphere." },
+            { q: "A short, scheduled boat trip across a river for passengers and cars is usually done by a:", type: "mcq", options: ["Submarine", "Ferry", "Spaceship", "Motorcycle"], answer: 1, explanation: "Ferries act as floating highway connections to transport commuters and cars across rivers." },
+            { q: "Heavy goods were loaded into the back of the large delivery _______.", type: "mcq", options: ["Car", "Bicycle", "Truck", "Helicopter"], answer: 2, explanation: "Trucks are specialized heavy utility platforms built for freight logistics." },
+            { q: "If you are sitting inside a small taxi, which preposition is correct?", type: "mcq", options: ["I am on a taxi.", "I am by a taxi.", "I am in a taxi.", "I am at a taxi."], answer: 2, explanation: "Taxis are compact private vehicles, requiring the preposition 'in'." },
+            { q: "Which vehicle has two wheels and does NOT require fuel or electricity to move?", type: "mcq", options: ["Motorcycle", "Bicycle", "Car", "Bus"], answer: 1, explanation: "A bicycle is driven fully by human mechanics transferring energy via pedals." },
+            { q: "Which grouping contains ONLY water transportation vehicles?", type: "mcq", options: ["Boat, Ship, Submarine", "Ferry, Train, Car", "Airplane, Helicopter, Hot air balloon", "Bus, Truck, Motorcycle"], answer: 0, explanation: "Boats, ships, and submarines operate exclusively in aquatic environments." },
+            
+            // 10 True/False
+            { q: "You should use the preposition 'on' when stating 'I travel by on foot.'", type: "tf", options: ["True", "False"], answer: 1, explanation: "You should omit 'by' entirely; the correct expression is simply 'I travel on foot'." },
+            { q: "A ferry is a land vehicle used to cross train tracks.", type: "tf", options: ["True", "False"], answer: 1, explanation: "False! A ferry is a water vehicle used to cross water channels." },
+            { q: "Airplanes and helicopters are both examples of air transportation.", type: "tf", options: ["True", "False"], answer: 0, explanation: "True. Both vehicles generate vertical lift or aerodynamics to operate in the sky." },
+            { q: "When using the word 'by' for transportation, you must include an article (e.g., 'by a bus').", type: "tf", options: ["True", "False"], answer: 1, explanation: "False. The general 'by' rule explicitly dictates removing the article: say 'by bus'." },
+            { q: "A submarine travels on top of the water like a standard boat.", type: "tf", options: ["True", "False"], answer: 1, explanation: "False. Submarines are specifically built to seal completely and submerge underwater." },
+            { q: "A motorcycle requires human pedaling to move forward.", type: "tf", options: ["True", "False"], answer: 1, explanation: "False. A motorcycle uses a internal motorized engine block for propulsion." },
+            { q: "Spaceships are designed to travel outside the Earth's atmosphere.", type: "tf", options: ["True", "False"], answer: 0, explanation: "True. Spaceships are built to safely navigate extreme outer space conditions." },
+            { q: "You use the preposition 'in' for private, enclosed vehicles like cars.", type: "tf", options: ["True", "False"], answer: 0, explanation: "True. Small private cars call for the 'in' preposition." },
+            { q: "A bus is typically used for private, single-passenger travel.", type: "tf", options: ["True", "False"], answer: 1, explanation: "False. Buses are designed as public mass-transit systems for high volume crowds." },
+            { q: "Trains require specialized rails to travel and cannot drive on standard roads.", type: "tf", options: ["True", "False"], answer: 0, explanation: "True. Trains require fixed iron tracks to steer their heavy chassis safely." },
+            
+            // 10 Sentence Completion
+            { q: "A vehicle with sirens used to rush sick people to the hospital is an ____________________.", type: "mcq", options: ["Ambulance", "Bus", "Helicopter", "Fire Truck"], answer: 0, explanation: "An ambulance brings prompt medical response directly to patients." },
+            { q: "When we don't use any vehicle and just walk, we say we go ____________________ foot.", type: "mcq", options: ["by", "on", "in", "with"], answer: 1, explanation: "The rule states that walking on human legs uses the phrase 'on foot'." },
+            { q: "A large, two-wheeled vehicle powered by an engine is a ____________________.", type: "mcq", options: ["Bicycle", "Motorcycle", "Car", "Truck"], answer: 1, explanation: "Two wheels plus an integrated motor matches the exact description of a motorcycle." },
+            { q: "To travel across the universe to another planet, you need a ____________________.", type: "mcq", options: ["Airplane", "Spaceship", "Helicopter", "Ferry"], answer: 1, explanation: "Interplanetary travel requires a space-grade vacuum hull spaceship." },
+            { q: "Large goods and heavy items are usually transported overland by a delivery ____________________.", type: "mcq", options: ["Car", "Bicycle", "Truck", "Submarine"], answer: 2, explanation: "Cargo shipping over long highways relies heavily on trucks." },
+            { q: "She is sitting ____________________ the back seat of her father's private car.", type: "mcq", options: ["on", "in", "at", "onto"], answer: 1, explanation: "Private enclosed cabins take the 'in' preposition." },
+            { q: "A ____________________ floats in the sky using a basket attached underneath a large bag of hot air.", type: "mcq", options: ["Helicopter", "Airplane", "Hot air balloon", "Spaceship"], answer: 2, explanation: "This perfectly outlines a traditional hot air balloon setup." },
+            { q: "People cross narrow rivers with their cars daily using a type of boat called a ____________________.", type: "mcq", options: ["Submarine", "Ferry", "Bicycle", "Train"], answer: 1, explanation: "Ferries regularly run point-to-point water shuttles for commuters and automobiles." },
+            { q: "Passengers must step ____________________ the bus carefully when it arrives at the bus stop.", type: "mcq", options: ["in", "into", "on", "by"], answer: 2, explanation: "Public buses call for the 'on' preposition when boarding." },
+            { q: "A ____________________ can hide deep under the ocean waves where no one can see it.", type: "mcq", options: ["Ferry", "Boat", "Submarine", "Ship"], answer: 2, explanation: "Submarines travel entirely below the surface, making them difficult to spot visually." }
+        ];
+
+        // --- APPLICATION APP STATE ---
+        let currentSlideIdx = 0;
+        let currentQuestionIdx = 0;
+        let studentAnswers = new Array(quizQuestions.length).fill(null); 
+
+        // --- ROUTING UTILITIES ---
+        function showScreen(screenId) {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('lesson-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('score-screen').classList.add('hidden');
+            
+            document.getElementById(screenId).classList.remove('hidden');
+
+            const homeBtn = document.getElementById('global-home-btn');
+            if(screenId === 'welcome-screen') {
+                homeBtn.classList.add('hidden');
+            } else {
+                homeBtn.classList.remove('hidden');
+            }
+        }
+
+        // --- LESSON ENGINE ---
+        function startLessons() {
+            currentSlideIdx = 0;
+            renderSlide();
+            showScreen('lesson-screen');
+        }
+
+        function renderSlide() {
+            const container = document.getElementById('slide-container');
+            const data = slides[currentSlideIdx];
+            
+            container.innerHTML = `
+                <h2>${data.title}</h2>
+                <div style="margin-top:15px; font-size:17px; color: #334155;">${data.content}</div>
+            `;
+
+            // Progress Fill Update
+            const percentage = ((currentSlideIdx + 1) / slides.length) * 100;
+            document.getElementById('slide-progress').style.width = `${percentage}%`;
+
+            // Button Disabling Validation
+            document.getElementById('prev-slide-btn').disabled = (currentSlideIdx === 0);
+            
+            const nextBtn = document.getElementById('next-slide-btn');
+            if (currentSlideIdx === slides.length - 1) {
+                nextBtn.innerText = "Finish & Practice";
+                nextBtn.onclick = function() { startQuiz(); };
+            } else {
+                nextBtn.innerText = "Next";
+                nextBtn.onclick = function() { changeSlide(1); };
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlideIdx += direction;
+            if(currentSlideIdx >= 0 && currentSlideIdx < slides.length) {
+                renderSlide();
+            }
+        }
+
+        // --- WORKSPACE QUIZ ENGINE ---
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            studentAnswers = new Array(quizQuestions.length).fill(null);
+            buildQuestionMap();
+            renderQuestion();
+            showScreen('quiz-screen');
+        }
+
+        function buildQuestionMap() {
+            const mapContainer = document.getElementById('question-map-container');
+            mapContainer.innerHTML = '';
+            
+            quizQuestions.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = 'map-dot';
+                dot.id = `map-dot-${idx}`;
+                dot.innerText = idx + 1;
+                dot.onclick = () => jumpToQuestion(idx);
+                mapContainer.appendChild(dot);
+            });
+            updateQuestionMapVisuals();
+        }
+
+        function updateQuestionMapVisuals() {
+            quizQuestions.forEach((_, idx) => {
+                const dot = document.getElementById(`map-dot-${idx}`);
+                if (!dot) return;
+                
+                // Clean prior classes
+                dot.className = 'map-dot';
+                
+                if (idx === currentQuestionIdx) {
+                    dot.classList.add('active');
+                }
+                
+                if (studentAnswers[idx] !== null) {
+                    const isCorrect = studentAnswers[idx] === quizQuestions[idx].answer;
+                    dot.classList.add(isCorrect ? 'correct' : 'wrong');
+                }
+            });
+        }
+
+        function renderQuestion() {
+            const qData = quizQuestions[currentQuestionIdx];
+            document.getElementById('quiz-progress-text').innerText = `Question ${currentQuestionIdx + 1} of ${quizQuestions.length}`;
+            
+            document.getElementById('question-text').innerText = qData.q;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const feedbackBox = document.getElementById('immediate-feedback');
+            feedbackBox.classList.add('hidden');
+
+            const hasAnswered = studentAnswers[currentQuestionIdx] !== null;
+
+            qData.options.forEach((opt, idx) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.innerText = opt;
+                
+                if (hasAnswered) {
+                    button.disabled = true;
+                    if (idx === qData.answer) {
+                        button.classList.add('selected-correct');
+                    } else if (idx === studentAnswers[currentQuestionIdx]) {
+                        button.classList.add('selected-wrong');
+                    }
+                } else {
+                    button.onclick = () => handleAnswerSelection(idx);
+                }
+                
+                optionsContainer.appendChild(button);
+            });
+
+            if (hasAnswered) {
+                showFeedback(studentAnswers[currentQuestionIdx] === qData.answer);
+            }
+
+            // Adjust Footer Control Statuses
+            document.getElementById('prev-quest-btn').disabled = (currentQuestionIdx === 0);
+            
+            const nextBtn = document.getElementById('next-quest-btn');
+            if (currentQuestionIdx === quizQuestions.length - 1) {
+                nextBtn.innerText = "Finish Quiz";
+                nextBtn.className = "btn btn-primary";
+                nextBtn.style.background = "var(--success)";
+            } else {
+                nextBtn.innerText = "Next";
+                nextBtn.className = "btn btn-primary";
+                nextBtn.style.background = "var(--primary)";
+            }
+
+            updateQuestionMapVisuals();
+        }
+
+        function handleAnswerSelection(selectedIdx) {
+            const qData = quizQuestions[currentQuestionIdx];
+            studentAnswers[currentQuestionIdx] = selectedIdx;
+            
+            // Re-render UI state directly to lock options and present immediate view answers
+            renderQuestion();
+        }
+
+        function showFeedback(isCorrect) {
+            const qData = quizQuestions[currentQuestionIdx];
+            const feedbackBox = document.getElementById('immediate-feedback');
+            
+            feedbackBox.className = `feedback-box ${isCorrect ? 'correct' : 'wrong'}`;
+            feedbackBox.innerHTML = `
+                <strong>${isCorrect ? '✨ Correct!' : '❌ Incorrect'}</strong> 
+                <p style="margin-top: 5px; font-size: 14px;">${qData.explanation}</p>
+            `;
+            feedbackBox.classList.remove('hidden');
+        }
+
+        function changeQuestion(direction) {
+            if (direction === 1 && currentQuestionIdx === quizQuestions.length - 1) {
+                evaluateFinalScore();
+                return;
+            }
+            
+            currentQuestionIdx += direction;
+            if(currentQuestionIdx >= 0 && currentQuestionIdx < quizQuestions.length) {
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(targetIdx) {
+            currentQuestionIdx = targetIdx;
+            renderQuestion();
+        }
+
+        // --- SCORE ENGINE ---
+        function evaluateFinalScore() {
+            let correctCount = 0;
+            studentAnswers.forEach((ans, idx) => {
+                if(ans === quizQuestions[idx].answer) correctCount++;
+            });
+
+            document.getElementById('final-score-val').innerText = correctCount;
+            document.getElementById('final-total-val').innerText = `/ ${quizQuestions.length}`;
+
+            let evaluationSummary = "";
+            const ratio = correctCount / quizQuestions.length;
+
+            if (ratio === 1) evaluationSummary = "Flawless score! OtterLEE is proud of your stellar work! 🦦🏆";
+            else if (ratio >= 0.8) evaluationSummary = "Amazing job! You have mastered the rules of transport thoroughly!";
+            else if (ratio >= 0.5) evaluationSummary = "Good effort! Go back through the lessons to master the prepositions.";
+            else evaluationSummary = "Keep learning! Review the lecture slides and try again.";
+
+            document.getElementById('score-summary-text').innerText = evaluationSummary;
+            showScreen('score-screen');
+        }
+    </script>
+</body>
+</html>
